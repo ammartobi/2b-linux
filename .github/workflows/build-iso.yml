@@ -1,0 +1,21 @@
+name: Build 2b Linux ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android
+          df -h /
+      - name: Build ISO
+        run: sudo bash ./build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2b-linux-iso
+          path: "*.iso"
+          retention-days: 7
