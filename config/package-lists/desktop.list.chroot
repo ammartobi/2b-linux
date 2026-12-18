@@ -1,0 +1,39 @@
+# سطح المكتب
+task-xfce-desktop
+lightdm
+lightdm-gtk-greeter
+xfce4-goodies
+network-manager-gnome
+pipewire-audio
+# الخطوط والعربية
+fonts-noto
+fonts-noto-core
+fonts-hosny-amiri
+fonts-kacst
+fonts-dejavu
+locales
+console-setup
+# تطبيقات أساسية
+firefox-esr
+firefox-esr-l10n-ar
+thunar
+mousepad
+vlc
+libreoffice-writer
+libreoffice-calc
+libreoffice-l10n-ar
+file-roller
+gnome-disk-utility
+gparted
+# أدوات المشاهد والخلفية
+feh
+librsvg2-bin
+fonts-noto-core
+# برامج إضافية
+gimp
+inkscape
+audacity
+obs-studio
+chromium
+keepassxc
+transmission-gtk

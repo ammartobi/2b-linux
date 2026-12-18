@@ -1,0 +1,7 @@
+#!/bin/sh
+# إعدادات المستخدم الحي وتفعيل الخدمات
+set -e
+systemctl enable NetworkManager lightdm || true
+systemctl set-default graphical.target || true
+# تفعيل الخلفية الافتراضية وتجهيز مجلد المستخدم
+chmod +x /usr/local/bin/2b-intro || true

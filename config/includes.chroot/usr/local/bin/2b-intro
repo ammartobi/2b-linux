@@ -1,0 +1,20 @@
+#!/bin/sh
+# يعرض مشاهد الإقلاع الأول مرة واحدة فقط ثم يضع الخلفية
+MARK="$HOME/.config/2b/intro-done"
+[ -f "$MARK" ] && exit 0
+mkdir -p "$(dirname "$MARK")"
+DIR=/usr/share/2b/intro
+CACHE=$(mktemp -d)
+for f in 1-tobi 2-dragon 3-artist; do
+  if [ -f "$DIR/$f.png" ]; then SRC="$DIR/$f.png";
+  else rsvg-convert -w 1920 "$DIR/$f.svg" -o "$CACHE/$f.png"; SRC="$CACHE/$f.png"; fi
+  DUR=3; [ "$f" = "3-artist" ] && DUR=4
+  feh --fullscreen --hide-pointer --auto-zoom "$SRC" &
+  PID=$!
+  sleep $DUR
+  kill $PID 2>/dev/null
+done
+rm -rf "$CACHE"
+xfconf-query -c xfce4-desktop -p /backdrop/screen0/monitor0/workspace0/last-image \
+  -s /usr/share/2b/wallpaper.svg 2>/dev/null || true
+touch "$MARK"

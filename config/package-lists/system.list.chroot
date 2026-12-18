@@ -1,0 +1,19 @@
+# أدوات النظام
+sudo
+curl
+wget
+git
+htop
+neofetch
+nano
+vim
+bash-completion
+unzip
+zip
+usbutils
+pciutils
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-misc-nonfree
